@@ -1,0 +1,107 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2639
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Bold;\f1\froman\fcharset0 Times-Roman;\f2\fswiss\fcharset0 Helvetica;
+}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red202\green202\blue202;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;\cssrgb\c83137\c83137\c83137;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\sa321\partightenfactor0
+
+\f0\b\fs48 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 ICT Lab 13 \'96 AI PDF Chatbot Log\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 Student Roll Number: bscs26098\uc0\u8232 Project: AI PDF Chatbot\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 Task 1: Create GitHub Repository\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 What I did:\uc0\u8232 Created a GitHub repository named bscs26098_ICT_project to store my capstone project files.\
+Result:\uc0\u8232 GitHub repository created successfully.\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 Task 2: Create API Keys File\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 What I did:\uc0\u8232 Created a local text file named api_keys.txt to keep my API credentials.\
+Result:\uc0\u8232 API credentials were stored locally and not intended for GitHub upload.\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 Task 3: Create Groq Account\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 What I did:\uc0\u8232 Created a Groq account and generated a Groq API key.\
+Result:\uc0\u8232 Groq API access obtained successfully.\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 Task 4: Create Pinecone Account\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 What I did:\uc0\u8232 Created a Pinecone account and generated a Pinecone API key.\
+Result:\uc0\u8232 Pinecone account was ready to store PDF embeddings.\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 Task 5: Create Cloudflare Account\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 What I did:\uc0\u8232 Created a Cloudflare account and obtained the Workers AI token and Account ID. Selected the embedding model @cf/baai/bge-large-en-v1.5.\
+Embedding dimension: 1024.\
+Result:\uc0\u8232 Cloudflare embedding service configured successfully.\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 Task 6: Open and Configure Google Colab Notebook\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 What I did:\uc0\u8232 Opened the provided notebook in Google Colab and saved a copy as rollno_ICT_Lab13.ipynb. Configured the API credentials and notebook sections.\
+Result:\uc0\u8232 Notebook configured for the AI PDF chatbot project.\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 Task 7: Upload and Process PDF\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 What I did:\uc0\u8232 Uploaded the PDF, extracted its text, divided it into chunks, and generated embeddings using Cloudflare.\
+Initial chunk settings:\uc0\u8232 Chunk size: 500\u8232 Chunk overlap: 50\
+Number of chunks: 260\uc0\u8232 Embedding dimension: 1024\
+Problem:\uc0\u8232 The Pinecone index already existed, so creating it again produced an error.\
+Solution:\uc0\u8232 Connected to the existing index using pc.Index() and uploaded the PDF vectors in batches.\
+Result:\uc0\u8232 PDF chunks uploaded to Pinecone successfully.\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 Task 8: Create System Prompt\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 What I did:\uc0\u8232 Created a system prompt to define how the chatbot should answer questions using the uploaded PDF.\
+System Prompt:\
+You are an assistant that helps users.\uc0\u8232 You give answers from the uploaded PDF.\u8232 Do not give extra or outside information from the given PDF.\u8232 Your format will be hard and at bachelor level.\
+Result:\uc0\u8232 System prompt added to the chatbot.\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 Task 9: Create Three Chunking Configurations\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 What I did:\uc0\u8232 Created three Pinecone indexes using different chunk sizes and overlap settings.\
+A. Small:\uc0\u8232 Chunk size: 200\u8232 Overlap: 20\u8232 Number of chunks: 705\u8232 Index: bscs26098-chunk200\
+B. Medium:\uc0\u8232 Chunk size: 500\u8232 Overlap: 50\u8232 Number of chunks: 260\u8232 Index: bscs26098-chunk500\
+C. Large:\uc0\u8232 Chunk size: 1000\u8232 Overlap: 100\u8232 Number of chunks: 133\u8232 Index: bscs26098-chunk1000\
+Result:\uc0\u8232 All three chunking configurations were created and uploaded to Pinecone.\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 Task 10: Test All Three Chatbot Indexes\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 What I did:\uc0\u8232 Tested the chatbot using all three Pinecone indexes with the same question.\
+Question:\uc0\u8232 What is machine learning?\
+Result:\uc0\u8232 All three chatbot configurations generated answers. I saved their answers for comparison in the report.\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\b\fs36 \cf0 Task 11: Clean the Notebook\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs24 \cf0 What I did:\uc0\u8232 [Complete after replacing API keys and Account ID with placeholders and checking notebook outputs.]\
+Result:\uc0\u8232 [Write the result after completing the cleanup.]\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f2\fs28 \cf3 \strokec3 \
+}
